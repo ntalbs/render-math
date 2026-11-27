@@ -67,7 +67,7 @@ export function render(src, target, options) {
     } else {
       if (isSrcNotChanged(sourcePath) && !options.force) {
         stat.skipped ++;
-        if (!options.quite) {
+        if (!options.quiet) {
           log('skip');
         }
         return;
@@ -82,7 +82,7 @@ export function render(src, target, options) {
         }
       } else {
         stat.copied++;
-        if (!options.quite) {
+        if (!options.quiet) {
           log('copy');
         }
         fs.copyFileSync(sourcePath, targetPath);
